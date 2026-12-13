@@ -1,9 +1,29 @@
-# MALZ OFFICIAL
+<img src="assets/header.svg" width="100%" alt="MALZ OFFICIAL — I build tools for the browser.">
 
-I build small web apps for listening to music, studying and working with files. I like interfaces that respond to a keyboard as well as a touch screen.
+## Hi, I'm Malz.
 
-### On the workbench
+I make web apps for listening to music, studying and working with files. I like controls that feel good with a keyboard or a thumb. My [Malz Musify project](https://github.com/malzofficially-png/Music) brings that interest in music to the web and Android.
 
-[Malz Musify](https://github.com/malzofficially-png/Music) is my music project for the web and Android. I'm exploring audio visualization, browser storage and accessible controls.
+**Currently learning** · Real-time audio visualization, accessible interfaces and automated browser testing.
 
-[Explore my repositories](https://github.com/malzofficially-png?tab=repositories)
+<img src="assets/divider.svg" width="100%" alt="">
+
+### Technical skills
+
+| Area | What I use |
+| --- | --- |
+| Languages | JavaScript, HTML, CSS |
+| Browser APIs | Web Audio, Canvas, Web Crypto, localStorage |
+| Frameworks & tools | Vanilla JS, Node.js, Playwright, Git, GitHub Actions |
+
+<!-- projects -->
+<!-- /projects -->
+
+<!-- activity -->
+<!-- /activity -->
+
+### Connect
+
+[GitHub](https://github.com/malzofficially-png) · [Browse all repositories](https://github.com/malzofficially-png?tab=repositories)
+
+<img src="assets/footer.svg" width="100%" alt="MALZ OFFICIAL">

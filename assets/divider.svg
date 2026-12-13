@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 28" width="1080" height="28" font-family="Arial, sans-serif">
+<defs>
+<linearGradient id="ink" x2="1" y2=".4"><stop stop-color="#050d20"/><stop offset="1" stop-color="#071c49"/></linearGradient>
+<linearGradient id="line"><stop stop-color="#2765ff"/><stop offset=".5" stop-color="#94f5ff"/><stop offset="1" stop-color="#365bff"/></linearGradient>
+<radialGradient id="sky"><stop stop-color="#166aff"/><stop offset="1" stop-color="#0d3aff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ball" cx=".75" cy=".22" r=".8"><stop stop-color="#8cffff"/><stop offset=".19" stop-color="#228aff"/><stop offset=".58" stop-color="#0e43f8"/><stop offset=".88" stop-color="#020e42"/><stop offset="1" stop-color="#4564ff"/></radialGradient>
+<pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M0 42V0H42" stroke="#689aff" opacity=".16" fill="none"/></pattern>
+</defs>
+<style>@keyframes reveal{0%{width:0}50%,100%{width:530px}}@keyframes dash{to{stroke-dashoffset:-378}}@keyframes turn{to{transform:rotate(360deg)}}.type{animation:reveal 7s steps(32,end) infinite}.run{animation:dash 9s linear infinite}.spin{animation:turn 24s linear infinite;transform-origin:810px 180px}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style><path d="M0 14H1080" stroke="#317bff" opacity=".3"/><path class="run" d="M0 14H1080" stroke="url(#line)" stroke-width="3" stroke-dasharray="85 293"/></svg>
