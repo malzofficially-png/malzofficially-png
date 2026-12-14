@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="300" viewBox="0 0 1080 300">
+<title>BeatGrid · Night drive pattern</title>
+<defs>
+ <linearGradient id="surface" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#080e1e"/><stop offset="1" stop-color="#112952"/></linearGradient>
+ <linearGradient id="blue"><stop stop-color="#87aaff"/><stop offset="1" stop-color="#67eeda"/></linearGradient>
+</defs>
+<style>
+@keyframes play{to{transform:translateX(544px)}}
+@media (prefers-reduced-motion:no-preference){#playhead{animation:play 2.26415s steps(16,end) infinite}}
+</style>
+<rect width="1080" height="300" rx="22" fill="url(#surface)"/>
+<g font-family="Arial,sans-serif">
+ <text x="44" y="66" fill="#8cb9ff" font-family="monospace" font-size="18" letter-spacing="4">MALZ / SOUND LAB</text>
+ <text x="40" y="148" fill="#f2f6ff" font-size="77" font-weight="bold" letter-spacing="-4">Beat<tspan fill="url(#blue)">Grid</tspan></text>
+ <text x="45" y="200" fill="#b3c3dd" font-size="25">Six voices · Sixteen steps</text>
+ <text x="45" y="246" font-family="monospace" font-size="18" fill="#7ce6ce">NIGHT DRIVE  /  106 BPM</text>
+</g>
+<g transform="translate(486 52)">
+ <g transform="translate(0 0)">
+  <rect x="0" width="28" height="28" rx="5" fill="#74a1ff"/>
+  <rect x="34" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="68" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="102" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="136" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="170" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="204" width="28" height="28" rx="5" fill="#74a1ff"/>
+  <rect x="238" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="272" width="28" height="28" rx="5" fill="#74a1ff"/>
+  <rect x="306" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="340" width="28" height="28" rx="5" fill="#74a1ff"/>
+  <rect x="374" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="408" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="442" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="476" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="510" width="28" height="28" rx="5" fill="#1c2d4b"/>
+ </g>
+ <g transform="translate(0 34)">
+  <rect x="0" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="34" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="68" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="102" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="136" width="28" height="28" rx="5" fill="#ad99ff"/>
+  <rect x="170" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="204" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="238" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="272" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="306" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="340" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="374" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="408" width="28" height="28" rx="5" fill="#ad99ff"/>
+  <rect x="442" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="476" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="510" width="28" height="28" rx="5" fill="#1c2d4b"/>
+ </g>
+ <g transform="translate(0 68)">
+  <rect x="0" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="34" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="68" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="102" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="136" width="28" height="28" rx="5" fill="#fd9eaa"/>
+  <rect x="170" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="204" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="238" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="272" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="306" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="340" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="374" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="408" width="28" height="28" rx="5" fill="#fd9eaa"/>
+  <rect x="442" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="476" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="510" width="28" height="28" rx="5" fill="#fd9eaa"/>
+ </g>
+ <g transform="translate(0 102)">
+  <rect x="0" width="28" height="28" rx="5" fill="#ffcd80"/>
+  <rect x="34" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="68" width="28" height="28" rx="5" fill="#ffcd80"/>
+  <rect x="102" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="136" width="28" height="28" rx="5" fill="#ffcd80"/>
+  <rect x="170" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="204" width="28" height="28" rx="5" fill="#ffcd80"/>
+  <rect x="238" width="28" height="28" rx="5" fill="#ffcd80"/>
+  <rect x="272" width="28" height="28" rx="5" fill="#ffcd80"/>
+  <rect x="306" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="340" width="28" height="28" rx="5" fill="#ffcd80"/>
+  <rect x="374" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="408" width="28" height="28" rx="5" fill="#ffcd80"/>
+  <rect x="442" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="476" width="28" height="28" rx="5" fill="#ffcd80"/>
+  <rect x="510" width="28" height="28" rx="5" fill="#1c2d4b"/>
+ </g>
+ <g transform="translate(0 136)">
+  <rect x="0" width="28" height="28" rx="5" fill="#62dcc4"/>
+  <rect x="34" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="68" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="102" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="136" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="170" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="204" width="28" height="28" rx="5" fill="#62dcc4"/>
+  <rect x="238" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="272" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="306" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="340" width="28" height="28" rx="5" fill="#62dcc4"/>
+  <rect x="374" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="408" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="442" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="476" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="510" width="28" height="28" rx="5" fill="#1c2d4b"/>
+ </g>
+ <g transform="translate(0 170)">
+  <rect x="0" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="34" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="68" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="102" width="28" height="28" rx="5" fill="#7cd5ff"/>
+  <rect x="136" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="170" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="204" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="238" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="272" width="28" height="28" rx="5" fill="#7cd5ff"/>
+  <rect x="306" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="340" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="374" width="28" height="28" rx="5" fill="#24375a"/>
+  <rect x="408" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="442" width="28" height="28" rx="5" fill="#1c2d4b"/>
+  <rect x="476" width="28" height="28" rx="5" fill="#7cd5ff"/>
+  <rect x="510" width="28" height="28" rx="5" fill="#1c2d4b"/>
+ </g>
+ <rect id="playhead" x="-2" y="-5" width="32" height="208" rx="7" fill="#fff" fill-opacity=".07" stroke="#ddfaff" stroke-width="1.8"/>
+</g>
+</svg>
