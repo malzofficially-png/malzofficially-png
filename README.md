@@ -27,6 +27,7 @@ I make web apps for listening to music, studying and working with files. I like 
 
 | Collection | Projects |
 | --- | --- |
+| Creative coding | [Pocket Isles](https://github.com/malzofficially-png/malzofficially-png/tree/main/projects/pocket-isles) · Generate a 3D island and export a rotating GIF |
 | Study and focus | [Notes](https://github.com/malzofficially-png/malz-notes) · [Tasks](https://github.com/malzofficially-png/malz-todo) · [Focus timer](https://github.com/malzofficially-png/malz-pomodoro) |
 | Design and media | [Image compressor](https://github.com/malzofficially-png/malz-image-compressor) · [Color picker](https://github.com/malzofficially-png/malz-color-picker) · [QR studio](https://github.com/malzofficially-png/malz-qr-generator) |
 | Everyday tools | [Calculator](https://github.com/malzofficially-png/malz-calculator) · [Weather](https://github.com/malzofficially-png/malz-weather) · [Password generator](https://github.com/malzofficially-png/malz-password-generator) |

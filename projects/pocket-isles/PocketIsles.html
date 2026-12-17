@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket Isles • MALZ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 4%;max-width:1150px;color:#172c35;background:radial-gradient(#294e5612 1px,transparent 1px) 0 0/16px 16px,#f6f5ee;font:15px/1.4 "Segoe UI",Arial,sans-serif}
+header,.row,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:9px}
+header{margin:24px 0;padding-bottom:18px;border-bottom:1px solid #cfd9d5}
+h1,h2{margin:0;letter-spacing:-1.2px;line-height:1.15;font-size:29px}
+small,output,footer{font:600 11px/1.5 monospace;text-transform:uppercase;letter-spacing:1.2px;color:#526671}
+small{color:#126f68}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;align-items:start;gap:20px}
+section,aside{background:#fffefa;border:1px solid #d4dcd8;border-radius:22px;box-shadow:0 6px 24px #172c350a;padding:10px;animation:enter .4s both}
+aside{padding:22px;animation-delay:.08s}
+canvas{width:100%;display:block;border-radius:14px;cursor:grab;touch-action:pan-y;image-rendering:pixelated}
+canvas:active{cursor:grabbing}
+nav{padding:10px 2px 0;color:#526671;font-size:13px}
+button,input{font:inherit;color:inherit;min-width:0}
+button,#code{padding:0 12px;border:1px solid #d4dcd8;border-radius:12px;background:#fffefa;height:44px}
+button{display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;font-weight:650;gap:6px}
+button:hover{background:#edf5ef}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #0185bc;outline-offset:2px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#shuffle{background:#fa6843;border-color:#e65f41;width:48px;height:48px;flex:none}
+#shuffle svg{width:24px;height:24px}
+nav button{border-radius:50%;padding:0;width:42px;height:42px}
+#angle{min-width:42px;text-align:center}
+.group{margin-top:20px;border-top:1px solid #d4dcd8;padding-top:18px}
+.modes{margin-top:9px}
+.modes button,.exports button{flex:1}
+.modes button{height:64px;flex-direction:column;gap:4px}
+button[aria-pressed=true]{background:#e4f4ed;color:#12574e;border-color:#126f68;box-shadow:0 0 0 1px #126f68}
+label{font-weight:600;font-size:14px}
+input[type=range]{width:100%;margin:5px 0 10px;accent-color:#126f68;height:24px;cursor:pointer}
+#code{width:100%;font:13px monospace;background:#f6f7f2}
+#copy{border:0;color:#126f68;height:30px}
+form{margin-top:6px}
+#gif{background:#172c35;color:white}
+#status{text-align:center;margin-top:10px;color:#526671;font-size:12px}
+footer{margin:20px 0;flex-wrap:wrap;font-size:10px}
+@keyframes enter{from{opacity:0;transform:translateY(7px)}}
+@media(max-width:840px){
+ body{max-width:630px;padding:0 13px}main{display:block}aside{margin-top:14px;padding:17px}
+ header{margin:15px 0}h1,h2{font-size:23px}small{font-size:10px}
+ header button{width:43px;padding:0}header button span{display:none}
+ section{padding:7px}nav{font-size:11px;gap:4px}nav .row{gap:5px}
+}
+@media(max-width:380px){nav>span{display:none}.row{gap:6px}.exports button{padding:0 5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="row"><svg viewBox="0 0 32 34" style="width:40px;height:45px;stroke:none" aria-hidden="true">
+<path fill="#172c35" d="M15 0h2v4h3v2h3v3h-2v6h3v3h-2v8h3v3H7v-3h3v-8H8v-3h3V9H9V6h3V4h3z"/>
+<path fill="#fa6843" d="M12 6h8v2h-8zM12 18h8v4h-8z"/>
+<path fill="#fff9dd" d="M12 22h8v4h-8zM13 10h6v4h-6z"/>
+<path fill="#ffb52d" d="M15 10h2v4h-2zM2 11h6v2H2zM24 11h6v2h-6z"/>
+<path fill="#147970" d="M0 28h7v2h5v-2h8v2h5v-2h7v3h-6v2h-7v-2h-6v2H6v-2H0z"/></svg>
+<div><h1>Pocket Isles</h1><small>By MALZ Official</small></div></div>
+<div class="row">
+<button id="undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10a7 7 0 0 1 7 7v1"/></svg><span>Undo</span></button>
+<button id="reset" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span>Reset</span></button>
+</div></header>
+<main>
+<section aria-label="Island preview">
+<canvas id="view" width="400" height="340" tabindex="0" aria-label="Drag or use arrow keys to rotate the island"></canvas>
+<nav aria-label="Camera"><span>Drag to rotate</span>
+<div class="row"><button id="left" aria-label="Rotate left"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+<output id="angle"></output>
+<button id="right" aria-label="Rotate right"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div>
+<button id="spin" aria-label="Auto rotate" aria-pressed="false"><svg viewBox="0 0 24 24"><path id="toggle" fill="currentColor" d="M8 5 19 12 8 19Z"/></svg></button>
+</nav></section>
+<aside>
+<div class="row"><div><small id="seed"></small><h2 id="name"></h2></div>
+<button id="shuffle" aria-label="New island" title="New island"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 16h.01M8 16h.01M16 8h.01M12 12h.01"/></svg></button></div>
+<div class="group"><small>Time of day</small>
+<div class="row modes">
+<button data-mode="0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Day</button>
+<button data-mode="1"><svg viewBox="0 0 24 24"><path d="M6 15a6 6 0 0 1 12 0M12 3v3M2 7l2 2m16 0 2-2M2 16h20M5 20h14"/></svg>Dusk</button>
+<button data-mode="2"><svg viewBox="0 0 24 24"><path d="M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11ZM18 3v5m-2.5-2.5h5"/></svg>Night</button>
+</div></div>
+<div class="group">
+<div class="row"><label for="height">Cliff height</label><output id="heightLabel"></output></div>
+<input type="range" id="height" min="2" max="9">
+<div class="row"><label for="forest">Forest density</label><output id="forestLabel"></output></div>
+<input type="range" id="forest" min="0" max="100">
+</div>
+<div class="group">
+<div class="row"><label for="code">Island code</label><button id="copy">Copy</button></div>
+<form id="load" class="row"><input id="code" autocomplete="off" spellcheck="false" maxlength="32" required><button>Load</button></form>
+</div>
+<div class="group exports row">
+<button id="png"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Save PNG</button>
+<button id="gif"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6M21 13a9 9 0 0 1-16 5l-2-3m0 6v-6h6"/></svg>Loop GIF</button>
+</div>
+<div id="status" role="status">PNG at 4× size · GIF with a full 360° turn</div>
+</aside></main>
+<footer><span>Pocket Isles v1.0</span><span>Rendered on this device</span></footer>
+<script id="engine">
+const {sin,cos,floor,ceil,max,min,abs,round,hypot}=Math, TAU=2*Math.PI;
+const defaults={seed:4817,height:6,forest:58,mode:0,angle:327};
+function worldCode({seed,height,forest,mode,angle}){
+  return [seed,height,forest,mode,angle].join('-');
+}
+function parseCode(text){
+  const m=/^(\d{1,6})-([2-9])-(\d{1,3})-([0-2])-(\d{1,3})$/.exec(text.trim());
+  if(!m)return null;
+  const [,seed,height,forest,mode,angle]=m.map(Number);
+  return forest<=100&&angle<360?{seed,height,forest,mode,angle}:null;
+}
+function titleFor(seed){
+  return ['Cloud','Pearl','Moon','Honey','Silver','Amber','Pine','Mist','Sugar','Coral','Star','Wind'][seed%12]+' '+
+    ['Bay','Harbor','Point','Haven','Isle','Cove','Reef','Rock','Cape','Shores','Bluff','Reach'][floor(seed/12)%12];
+}
+function randomSource(seed){
+  return ()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+}
+function mix(a,b,t){
+  return round((a>>16)*(1-t)+(b>>16)*t)<<16 |
+    round((a>>8&255)*(1-t)+(b>>8&255)*t)<<8 | round((a&255)*(1-t)+(b&255)*t);
+}
+function buildWorld({seed,height,forest}){
+  const rng=randomSource(seed),boxes=[],coast=[],level=height+1;
+  const box=(x,z,y,w,d,h,color,lit=false)=>boxes.push({x,z,y,w,d,h,color,lit});
+  const phases=Array.from({length:8},()=>rng()*TAU);
+  let trees=0;
+  for(let z=-22;z<=22;z++) for(let x=-22;x<=22;x++){
+    const a=Math.atan2(z,x);
+    let radius=14.8;
+    for(let k=0;k<6;k++)radius+=2.3/(k+1)*cos(a*(k+2)+phases[k]);
+    const inset=radius-hypot(x,z)+rng()*.85;
+    const pad=abs(x)<=7&&abs(z)<=5;
+    if(inset<0&&!pad){
+      if(inset>-1.6)coast.push([x,z]);
+      continue;
+    }
+    const top=pad?level:min(level,max(1,floor(.65+inset*(1.07+cos(a+phases[6])*.22)*height/6)));
+    const trail=abs(x-1.5-sin(z*.57)*1.6)<1.1&&z>0;
+    const rock=mix(0x485265,0xab9991,rng()*.74);
+    const grass=mix(0x55a955,0xc8db5d,.22+rng()*.48+.1*sin(x+z));
+    const cap=top===1?0xf6d498:inset<3.4?rock:trail?0xe4bf7c:grass;
+    if(top>2)box(x,z,0,1,1,top-1.5,rock);
+    box(x,z,max(0,top-1.5),1,1,min(1.5,top)-.48,top===1?0xd49b63:0x977257);
+    box(x,z,top-.48,1,1,.48,cap);
+    if(pad||trail||top===1||inset<3.4)continue;
+    const n=rng(),s=.6+rng()*.7,tint=rng();
+    if(n<forest*.00112&&(z<5||abs(x)>6)){
+      trees++;
+      box(x,z,top,.4,.4,s*2,0x6f4533);
+      for(let i=0;i<4;i++){
+        const span=(2.45-i*.58)*s;
+        box(x,z,top+s*(1+i*.95),span,span,s*1.12,mix(0x10514a,0x71c953,i*.16+tint*.23));
+      }
+    }else if(n>.85)box(x,z,top,.26,.26,.47,tint>.65?0xff7648:tint>.3?0xffea89:0xf8f6dd);
+  }
+  for(const [x,z] of coast)if(rng()<.068)box(x,z,0,.95,.95,.2+rng()*1.4,0x737780);
+  // Lighthouse and lantern gallery.
+  function tier(y,w,h,c){
+    box(-3,-1,level+y,w,w*.62,h,c);
+    box(-3,-1,level+y,w*.62,w,h,c);
+  }
+  const white=0xfff4d9,red=0xec4635,iron=0x27354b,glow=0xffdf68;
+  tier(0,5,1,0x9c9488);
+  for(let i=0;i<5;i++){
+    const w=4.3-i*.31;
+    tier(1+i*2.2,w,2.2,i%2?red:white);
+    for(let j=0;j<4;j++){
+      const a=j*TAU/4;
+      if(i%2===0)box(-3+sin(a)*w/2,-1+cos(a)*w/2,level+1.1+i*2.2,.59,.59,i?1:1.95,iron);
+    }
+  }
+  tier(12,4.8,.53,iron);
+  tier(12.53,2.98,.6,red);
+  box(-3,-1,level+13.13,2.2,2.2,2.55,glow,true);
+  for(const i of [-1,1])for(const j of [-1,1])box(-3+i*1.15,-1+j*1.15,level+13,.24,.24,2.8,iron);
+  for(let i=0;i<12;i++)box(-3+2.1*sin(i*TAU/12),-1+2.1*cos(i*TAU/12),level+12.5,.15,.15,1,iron);
+  tier(15.63,3.93,.38,iron);
+  for(let i=0;i<4;i++)tier(16+i*.45,3.62-i*.89,.45,red);
+  tier(17.8,.21,1.36,iron);
+  box(-2.15,-1,level+18.35,1.6,.17,.75,red);
+  // Keeper's cottage and sailboat.
+  box(4,2,level,5,4,3,white);
+  box(3,4.01,level,1.1,.2,2.25,0x554038);
+  for(const x of [4.6,5.75])box(x,4.03,level+1.15,.76,.2,1.1,glow,true);
+  for(const x of [1.5,6.5])box(x,2,level+.97,.2,1.4,1.36,0x477286);
+  for(let i=0;i<6;i++)box(4,2,level+3+i*.42,5.85,5.12-i*.84,.43,i%2?0xcd3929:0xe75637);
+  box(5.5,1.3,level+3,.68,.7,3.2,iron);
+  for(let x=-6;x<=-1;x++)box(x,4,level,.22,.22,1.26,white);
+  box(-3.5,4,level+.68,5.35,.18,.24,white);
+  const boat=(x,y,w,d,h,c)=>box(21.3+x,8.5,y,w,d,h,c);
+  boat(0,0,4.7,1.7,.6,0x8e4931);
+  boat(0,.6,5.3,1.8,.35,white);
+  boat(0,.95,.16,.16,5.15,iron);
+  for(let i=0;i<9;i++){
+    const w=2.25-i*.24;
+    boat(-w/2-.12,1.3+i*.49,w,.18,.51,white);
+    if(i<7)boat(w*.39+.12,1.3+i*.49,w*.78,.18,.51,red);
+  }
+  return {boxes,coast,trees,seed,level};
+}
+function createRenderer(width=400,height=340){
+  const W=width,H=height,scale=min(W/54,H/46);
+  const rgb=new Uint32Array(W*H),depth=new Float32Array(W*H);
+  const sp=sin(.47),cp=cos(.47),ox=W*.5,oy=H*.656;
+  // Interpolate depth over the projected parallelogram.
+  function face(x,y,d,ux,uy,ud,vx,vy,vd,ink){
+    const det=ux*vy-uy*vx;
+    if(abs(det)<.001)return;
+    const du=vy/det,dv=-uy/det;
+    const x0=max(0,ceil(x+min(0,ux)+min(0,vx)));
+    const x1=min(W-1,floor(x+max(0,ux)+max(0,vx)));
+    const y0=max(0,ceil(y+min(0,uy)+min(0,vy)));
+    const y1=min(H-1,floor(y+max(0,uy)+max(0,vy)));
+    for(let j=y0;j<=y1;j++){
+      let u=(x0-x)*du-(j-y)*vx/det,v=(x0-x)*dv+(j-y)*ux/det;
+      let k=j*W+x0;
+      for(let i=x0;i<=x1;i++,k++,u+=du,v+=dv){
+        if(u<-.00001||u>1.00001||v<-.00001||v>1.00001)continue;
+        const dist=d+u*ud+v*vd;
+        if(dist>depth[k]){depth[k]=dist;rgb[k]=ink}
+      }
+    }
+  }
+  function rect(x,y,w,h,color){
+    const a=min(W,max(0,round(x))),b=max(0,min(W,round(x+w)));
+    for(let j=max(0,round(y));j<min(H,round(y+h));j++)rgb.fill(color,j*W+a,j*W+b);
+  }
+  function render(world,angle,mode){
+    const [sky,haze,sea,deep,foam,sun,shade]=[
+      [0x499ce7,0xfbf6d5,0x5eceed,0x126199,0xe0ffff,0xfff9dc,0x253956],
+      [0x6257ac,0xffca8f,0xf29289,0x39356c,0xffddaf,0xffb179,0x402057],
+      [0x101538,0x5966a4,0x414c8d,0x0a173a,0x93def6,0x829fea,0x161b4a]
+    ][mode];
+    const horizon=round(H*.343),sx=W*.755,sy=horizon-H*.123;
+    const rng=randomSource(world.seed+57);
+    depth.fill(-Infinity);
+    for(let j=0;j<H;j++){
+      const t=j<horizon?j/horizon:(j-horizon)/(H-horizon);
+      rgb.fill(j<horizon?mix(sky,haze,round(t*34)/34):mix(sea,deep,round(t*35)/35),j*W,(j+1)*W);
+    }
+    if(mode===2)for(let i=0;i<92;i++)rect(rng()*W,rng()*horizon,1,1,foam);
+    const radius=H*.055;
+    for(let y=-floor(radius);y<=radius;y++){
+      const r=Math.sqrt(radius*radius-y*y);
+      rect(sx-r,sy+y,2*r,1,mode===2?0xf8facd:0xfff6c9);
+    }
+    for(let i=0;i<9;i++){
+      const x=rng()*W,y=(.115+rng()*.82)*horizon;
+      for(let k=0;k<5;k++){
+        const size=3+rng()*8;
+        rect(x+k*8,y-size,14,size,mix(sky,haze,.64+y/horizon*.35));
+      }
+    }
+    for(let i=0;i<W;i+=2){
+      const rise=(6+3*sin(i*.081)+4*cos(i*.045)+sin(i*.3))*(1+cos(i/W*TAU));
+      rect(i,horizon-rise,2,rise+1,mix(shade,haze,.56));
+    }
+    for(let i=0;i<1100;i++){
+      const x=rng()*W,t=rng(),y=horizon+t*(H-horizon);
+      const shine=abs(x-sx)<(6+t*39)*rng();
+      rect(x,y,1+rng()*(6+8*t),1,shine?mix(foam,sun,.5):mix(rgb[floor(y)*W+floor(x)],foam,rng()*.38));
+    }
+    for(const [x,y] of [[.207,.21],[.167,.18],[.27,.16]]){
+      rect(x*W,y*H,3,1,shade);rect(x*W+3,y*H+1,2,1,shade);rect(x*W+5,y*H,3,1,shade);
+    }
+    const c=cos(angle),s=sin(angle);
+    const X=(x,z)=>ox+(x*c-z*s)*scale,Y=(x,z)=>oy+(x*s+z*c)*sp*scale;
+    for(const [x,z] of world.coast)
+      rect(X(x,z)-scale,Y(x,z)-scale*.41,scale*2,scale*.87,mix(sea,0x1de1bb,mode?.14:.62));
+    for(const [x,z] of world.coast)if(rng()<.65)
+      rect(X(x,z)-scale*.55,Y(x,z),scale*1.25,1+rng(),foam);
+    rect(X(21.3,8.5)-scale*2,Y(21.3,8.5)-1,scale*4,3,deep);
+    for(const b of world.boxes){
+      const dx=s>=0?b.w:-b.w,dz=c>=0?b.d:-b.d;
+      const x=b.x+dx*.5,z=b.z+dz*.5,y=b.y+b.h;
+      const px=X(x,z),py=Y(x,z)-y*cp*scale,pd=(x*s+z*c)*cp+y*sp;
+      const ax=-dx*c*scale,ay=-dx*s*sp*scale,ad=-dx*s*cp;
+      const bx=dz*s*scale,by=-dz*c*sp*scale,bd=-dz*c*cp;
+      const base=b.lit?b.color:mix(b.color,sun,[.04,.25,.31][mode]);
+      const tone=t=>mix(base,shade,b.lit?t*.12:min(.95,t+[0,.11,.32][mode]));
+      face(px,py,pd,ax,ay,ad,bx,by,bd,tone(0));
+      face(px,py,pd,ax,ay,ad,0,b.h*cp*scale,-b.h*sp,tone(c>0?.19:.41));
+      face(px,py,pd,bx,by,bd,0,b.h*cp*scale,-b.h*sp,tone(s>0?.43:.12));
+    }
+    if(mode){
+      const lx=X(-3,-1),ly=Y(-3,-1)-(world.level+14.2)*cp*scale,r=round(4.5*scale);
+      for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){
+        const f=1-hypot(x,y)/r;
+        if(f<=0)continue;
+        const i=round(ly+y)*W+round(lx+x);
+        rgb[i]=mix(rgb[i],0xffdf70,f*f*.62);
+      }
+    }
+    return rgb;
+  }
+  return {render,width,height};
+}
+// A shared palette for the whole turn keeps small details from flickering.
+function gifWriter(width,height,samples){
+  const counts=new Map();
+  for(const px of samples)for(const color of px)counts.set(color,(counts.get(color)||0)+1);
+  const colors=Array.from(counts.keys()).sort((a,b)=>counts.get(b)-counts.get(a));
+  const palette=colors.slice(0,144);
+  const distance=(a,b)=>((a>>16)-(b>>16))**2+((a>>8&255)-(b>>8&255))**2+((a&255)-(b&255))**2;
+  const gaps=colors.map(()=>Infinity);
+  let used=0;
+  while(palette.length<min(256,colors.length)){
+    let best=0,score=-1;
+    for(let i=144;i<colors.length;i++){
+      for(let j=used;j<palette.length;j++)gaps[i]=min(gaps[i],distance(colors[i],palette[j]));
+      if(gaps[i]>score){score=gaps[i];best=i}
+    }
+    used=palette.length;
+    palette.push(colors[best]);
+  }
+  const cache=new Map(palette.map((color,i)=>[color,i]));
+  function index(pixel){
+    if(cache.has(pixel))return cache.get(pixel);
+    let nearest=0,score=Infinity;
+    for(let i=0;i<palette.length;i++){
+      const d=distance(pixel,palette[i]);
+      if(d<score){nearest=i;score=d}
+    }
+    cache.set(pixel,nearest);
+    return nearest;
+  }
+  const chunks=[],word=n=>[n&255,n>>8];
+  const ascii=str=>Array.from(str,c=>c.charCodeAt(0));
+  const emit=bytes=>chunks.push(Uint8Array.from(bytes));
+  emit([...ascii('GIF89a'),...word(width),...word(height),247,0,0]);
+  for(let i=0;i<256;i++){
+    const p=palette[i]||0;
+    emit([p>>16,p>>8,p]);
+  }
+  emit([33,255,11,...ascii('NETSCAPE2.0'),3,1,0,0,0]);
+  function add(pixels,delay=8){
+    if(pixels.length!==width*height)throw Error('Wrong frame size');
+    emit([33,249,4,4,...word(delay),0,0,44,0,0,0,0,...word(width),...word(height),0,8]);
+    const dict=new Map(),bytes=[];
+    let bits=9,next=258,buffer=0,pending=0;
+    function code(value){
+      buffer|=value<<pending;
+      pending+=bits;
+      while(pending>=8){bytes.push(buffer&255);buffer>>>=8;pending-=8}
+    }
+    code(256);
+    let prefix=index(pixels[0]);
+    for(let i=1;i<pixels.length;i++){
+      const suffix=index(pixels[i]),key=(prefix<<8)|suffix;
+      const match=dict.get(key);
+      if(match!==undefined){prefix=match;continue}
+      code(prefix);
+      if(next===(1<<bits)&&bits<12)bits++;
+      if(next<4096)dict.set(key,next++);
+      else{code(256);dict.clear();bits=9;next=258}
+      prefix=suffix;
+    }
+    code(prefix);
+    if(next===(1<<bits)&&bits<12)bits++;
+    code(257);
+    if(pending)bytes.push(buffer&255);
+    for(let i=0;i<bytes.length;i+=255)emit([min(255,bytes.length-i),...bytes.slice(i,i+255)]);
+    emit([0]);
+  }
+  return {add,finish:()=>new Blob([...chunks,Uint8Array.of(59)],{type:'image/gif'})};
+}
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const view=el('view'),ctx=view.getContext('2d'),frame=ctx.createImageData(view.width,view.height);
+const preview=createRenderer(),undoStack=[],storageKey='malz.isles.v1';
+let state={...defaults};
+try{state=parseCode(localStorage.getItem(storageKey)||'')||state}catch{}
+let world,spin=false,busy=false,drag=null,deferred=false,last=0;
+function save(){try{localStorage.setItem(storageKey,worldCode(state))}catch{}}
+function draw(){
+  deferred=false;
+  const pixels=preview.render(world,state.angle*TAU/360,state.mode);
+  for(let i=0,k=0;i<pixels.length;i++){
+    const p=pixels[i];
+    frame.data[k++]=p>>16;
+    frame.data[k++]=(p>>8)&255;
+    frame.data[k++]=p&255;
+    frame.data[k++]=255;
+  }
+  ctx.putImageData(frame,0,0);
+  el('angle').textContent=state.angle+'°';
+  if(document.activeElement!==el('code'))el('code').value=worldCode(state);
+}
+function schedule(){
+  if(!deferred){deferred=true;requestAnimationFrame(draw)}
+}
+function sync(){
+  world=buildWorld(state);
+  el('seed').textContent='Island Nº '+String(state.seed).padStart(4,'0');
+  el('name').textContent=titleFor(state.seed);
+  for(const button of document.querySelectorAll('[data-mode]'))
+    button.setAttribute('aria-pressed',Number(button.dataset.mode)===state.mode);
+  el('height').value=state.height;
+  el('heightLabel').textContent=state.height+' / 9';
+  el('forest').value=state.forest;
+  el('forestLabel').textContent=state.forest+'%';
+  el('undo').disabled=!undoStack.length;
+  el('code').value=worldCode(state);
+  schedule();save();
+}
+function remember(){
+  undoStack.push({...state});
+  if(undoStack.length>30)undoStack.shift();
+}
+function message(text){el('status').textContent=text}
+function setSpin(enabled){
+  spin=enabled;
+  el('spin').setAttribute('aria-pressed',spin);
+  el('toggle').setAttribute('d',spin?'M7 5h3v14H7zM14 5h3v14h-3z':'M8 5 19 12 8 19Z');
+  if(spin){last=performance.now();requestAnimationFrame(tick)}
+  else save();
+}
+function turn(degrees){
+  state.angle=((round(degrees)%360)+360)%360;
+  schedule();
+}
+function tick(now){
+  if(!spin)return;
+  if(now-last>=50){turn(state.angle+min(5,(now-last)*.028));last=now}
+  requestAnimationFrame(tick);
+}
+function change(patch){
+  setSpin(false);
+  remember();
+  Object.assign(state,patch);
+  sync();
+}
+function step(delta){setSpin(false);turn(state.angle+delta);save()}
+el('left').onclick=()=>step(-15);
+el('right').onclick=()=>step(15);
+el('spin').onclick=()=>setSpin(!spin);
+view.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();step(e.key==='ArrowLeft'?-5:5);
+  }
+};
+view.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  setSpin(false);
+  view.setPointerCapture(e.pointerId);
+  drag={x:e.clientX,angle:state.angle,id:e.pointerId};
+};
+view.onpointermove=e=>{
+  if(drag&&drag.id===e.pointerId)turn(drag.angle+(e.clientX-drag.x)*300/view.clientWidth);
+};
+view.onlostpointercapture=()=>{drag=null;save()};
+el('shuffle').onclick=()=>change({seed:(state.seed+1+floor(Math.random()*999999))%1000000});
+el('reset').onclick=()=>change(defaults);
+el('undo').onclick=()=>{
+  if(!undoStack.length)return;
+  setSpin(false);
+  state=undoStack.pop();sync();
+};
+for(const button of document.querySelectorAll('[data-mode]'))
+  button.onclick=()=>{if(state.mode!==+button.dataset.mode)change({mode:+button.dataset.mode})};
+for(const key of ['height','forest']){
+  let editing=false;
+  el(key).oninput=e=>{
+    if(!editing){remember();editing=true}
+    state[key]=Number(e.target.value);
+    sync();
+  };
+  el(key).onchange=()=>{editing=false};
+}
+el('code').onfocus=()=>{setSpin(false);el('code').select()};
+el('load').onsubmit=e=>{
+  e.preventDefault();
+  const result=parseCode(el('code').value);
+  if(!result){message('Invalid code. Try '+worldCode(defaults));return}
+  change(result);
+  message('Loaded '+titleFor(state.seed)+'.');
+};
+el('copy').onclick=async()=>{
+  setSpin(false);
+  const code=worldCode(state);
+  el('code').value=code;
+  try{await navigator.clipboard.writeText(code);message('Island code copied.')}
+  catch{el('code').focus();el('code').select();message('Code selected. Use Copy on your device.')}
+};
+function download(blob,name){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=name;
+  document.body.append(a);
+  a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+el('png').onclick=()=>{
+  setSpin(false);draw();
+  const file='Pocket-Isles-'+worldCode(state)+'.png';
+  const out=document.createElement('canvas');
+  out.width=view.width*4;out.height=view.height*4;
+  const pen=out.getContext('2d');
+  pen.imageSmoothingEnabled=false;
+  pen.drawImage(view,0,0,out.width,out.height);
+  out.toBlob(blob=>{
+    if(blob)download(blob,file);
+    message(blob?'PNG ready · 1600 × 1360':'Could not encode PNG.');
+  });
+};
+el('gif').onclick=async()=>{
+  if(busy)return;
+  busy=true;
+  setSpin(false);
+  el('gif').disabled=true;
+  const snapshot=world,settings={...state};
+  try{
+    const engine=createRenderer(),frames=60;
+    const render=i=>engine.render(snapshot,(settings.angle/360+i/frames)*TAU,settings.mode);
+    const gif=gifWriter(engine.width,engine.height,[0,15,30,45].map(i=>render(i).slice()));
+    for(let i=0;i<frames;i++){
+      if(i%3===0){
+        message('Rendering GIF · '+round(i*100/frames)+'%');
+        await new Promise(done=>setTimeout(done,0));
+      }
+      gif.add(render(i));
+    }
+    download(gif.finish(),'Pocket-Isles-'+worldCode(settings)+'.gif');
+    message('GIF ready · 60 frames · 4.8 seconds');
+  }catch{message('GIF export failed. Try closing other tabs.')}
+  finally{busy=false;el('gif').disabled=false}
+};
+sync();
+</script>
+</body>
+</html>
