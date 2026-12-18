@@ -6,7 +6,7 @@
 <title>Pocket Isles • MALZ</title>
 <style>
 *{box-sizing:border-box}
-body{margin:auto;padding:0 4%;max-width:1150px;color:#172c35;background:radial-gradient(#294e5612 1px,transparent 1px) 0 0/16px 16px,#f6f5ee;font:15px/1.4 "Segoe UI",Arial,sans-serif}
+body{margin:auto;padding:0 min(4%,46px);max-width:1150px;color:#172c35;background:radial-gradient(#294e5612 1px,transparent 1px) 0 0/16px 16px,#f6f5ee;font:15px/1.4 "Segoe UI",Arial,sans-serif}
 header,.row,nav,footer{display:flex;justify-content:space-between;align-items:center;gap:9px}
 header{margin:24px 0;padding-bottom:18px;border-bottom:1px solid #cfd9d5}
 h1,h2{margin:0;letter-spacing:-1.2px;line-height:1.15;font-size:29px}
@@ -28,7 +28,7 @@ button:disabled{opacity:.45;cursor:default}
 svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
 #shuffle{background:#fa6843;border-color:#e65f41;width:48px;height:48px;flex:none}
 #shuffle svg{width:24px;height:24px}
-nav button{border-radius:50%;padding:0;width:42px;height:42px}
+nav button:not(#bookmark){border-radius:50%;padding:0;width:42px;height:42px}
 #angle{min-width:42px;text-align:center}
 .group{margin-top:20px;border-top:1px solid #d4dcd8;padding-top:18px}
 .modes{margin-top:9px}
@@ -43,6 +43,27 @@ form{margin-top:6px}
 #gif{background:#172c35;color:white}
 #status{text-align:center;margin-top:10px;color:#526671;font-size:12px}
 footer{margin:20px 0;flex-wrap:wrap;font-size:10px}
+#bookmark{padding:0 12px;font-size:13px;color:#126f68}
+#bookmark[aria-pressed=true] svg{fill:currentColor}
+dialog{width:min(720px,94vw);padding:0;max-height:85vh;max-height:85dvh;border:none;border-radius:20px;background:#fffefa;color:inherit;overscroll-behavior:contain;overflow-y:auto}
+dialog::backdrop{background:#102934a6}
+dialog[open]{animation:enter .18s both}
+body:has(dialog[open]){overflow:hidden}
+.bar{position:sticky;top:0;padding:16px 20px;z-index:2;background:#fffefa;border-bottom:1px solid #d4dcd8}
+.bar button{border-radius:50%;width:44px}
+.shelf{padding:18px 20px 20px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 18px}
+.cards:empty{display:none}
+.card{position:relative;min-width:0}
+.openView{padding:5px;width:100%;height:auto;display:block;text-align:left}
+.openView canvas{border-radius:8px;cursor:pointer;touch-action:auto;background:#ebf0ec}
+.openView strong,.openView span{display:block;margin:5px 4px;overflow-wrap:anywhere}
+.openView span{color:#526671;font:12px monospace}
+.remove{position:absolute;top:8px;right:8px;width:40px;height:40px;padding:0;background:#fffefaee;border-radius:50%}
+#empty,#libraryStatus{font-size:14px;color:#526671;margin:10px 0 18px}
+#libraryStatus:empty{display:none}
+#restore{height:38px;margin-left:8px;display:inline-flex}
+#restore[hidden]{display:none}
 @keyframes enter{from{opacity:0;transform:translateY(7px)}}
 @media(max-width:840px){
  body{max-width:630px;padding:0 13px}main{display:block}aside{margin-top:14px;padding:17px}
@@ -50,7 +71,22 @@ footer{margin:20px 0;flex-wrap:wrap;font-size:10px}
  header button{width:43px;padding:0}header button span{display:none}
  section{padding:7px}nav{font-size:11px;gap:4px}nav .row{gap:5px}
 }
-@media(max-width:380px){nav>span{display:none}.row{gap:6px}.exports button{padding:0 5px}}
+@media(max-width:540px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .shelf,.bar{padding:12px}
+ #code{font-size:16px;padding:0 6px}
+ header .row{gap:5px}header h1{font-size:21px}
+ nav #bookmark{padding:0 9px}
+}
+@media(max-width:380px){
+ header h1{font-size:18px}header small{font-size:9px;letter-spacing:.6px}
+ header>div:first-child svg{width:30px!important}
+ header button{width:38px}header .row{gap:4px}
+ #bookmark span{display:none}
+ #bookmark{width:42px}
+ .openView span{font-size:11px}
+}
+@media(max-width:380px){.row{gap:6px}.exports button{padding:0 5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -64,13 +100,15 @@ footer{margin:20px 0;flex-wrap:wrap;font-size:10px}
 <path fill="#147970" d="M0 28h7v2h5v-2h8v2h5v-2h7v3h-6v2h-7v-2h-6v2H6v-2H0z"/></svg>
 <div><h1>Pocket Isles</h1><small>By MALZ Official</small></div></div>
 <div class="row">
+<button id="library" title="Open gallery" aria-label="Gallery" aria-haspopup="dialog">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.6"/><path d="m4 18 5-5 3 3 4-6 5 7"/></svg><span>Gallery</span></button>
 <button id="undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10a7 7 0 0 1 7 7v1"/></svg><span>Undo</span></button>
 <button id="reset" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg><span>Reset</span></button>
 </div></header>
 <main>
 <section aria-label="Island preview">
-<canvas id="view" width="400" height="340" tabindex="0" aria-label="Drag or use arrow keys to rotate the island"></canvas>
-<nav aria-label="Camera"><span>Drag to rotate</span>
+<canvas title="Drag to rotate" id="view" width="400" height="340" tabindex="0" aria-label="Drag or use arrow keys to rotate the island"></canvas>
+<nav aria-label="Camera"><button id="bookmark" title="Save this view" aria-label="Save view" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></svg><span id="saveLabel">Save view</span></button>
 <div class="row"><button id="left" aria-label="Rotate left"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
 <output id="angle"></output>
 <button id="right" aria-label="Rotate right"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div>
@@ -101,7 +139,18 @@ footer{margin:20px 0;flex-wrap:wrap;font-size:10px}
 </div>
 <div id="status" role="status">PNG at 4× size · GIF with a full 360° turn</div>
 </aside></main>
-<footer><span>Pocket Isles v1.0</span><span>Rendered on this device</span></footer>
+<footer><span>Pocket Isles v1.1</span><span>Rendered on this device</span></footer>
+<dialog id="gallery" aria-labelledby="galleryTitle">
+<div class="bar row"><h2 id="galleryTitle">Gallery</h2>
+<button id="closeGallery" aria-label="Close gallery"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<div class="shelf">
+<div class="row"><small id="count">Saved views</small><button id="restore" hidden>Undo removal</button></div>
+<p id="libraryStatus" role="status"></p>
+<p id="empty">Tap the bookmark below the island to save its lighting and camera angle here.</p>
+<div id="saved" class="cards"></div>
+<small>Starter views</small><div id="examples" class="cards"></div>
+</div>
+</dialog>
 <script id="engine">
 const {sin,cos,floor,ceil,max,min,abs,round,hypot}=Math, TAU=2*Math.PI;
 const defaults={seed:4817,height:6,forest:58,mode:0,angle:327};
@@ -374,6 +423,125 @@ function gifWriter(width,height,samples){
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
+const galleryKey='malz.isles.gallery.v1',limit=12;
+const starters=['4817-6-58-0-327','4817-6-58-1-34','321-8-95-2-22'];
+const lightNames=['Day','Dusk','Night'];
+function readGallery(){
+  try{
+    const items=JSON.parse(localStorage.getItem(galleryKey)||'[]');
+    if(!Array.isArray(items))return [];
+    const valid=items.filter(item=>typeof item==='string'&&parseCode(item));
+    return [...new Set(valid.map(item=>worldCode(parseCode(item))))].slice(0,limit);
+  }catch{return []}
+}
+const favorites=readGallery();
+let removed=null,observer=null;
+let previousSaved=null;
+function updateBookmark(){
+  const saved=favorites.includes(worldCode(state));
+  if(saved===previousSaved)return;
+  previousSaved=saved;
+  el('bookmark').setAttribute('aria-pressed',saved);
+  el('bookmark').title=saved?'Show saved view in gallery':'Save this view';
+  el('bookmark').setAttribute('aria-label',el('bookmark').title);
+  el('saveLabel').textContent=saved?'Saved':'Save view';
+}
+function persistGallery(){
+  updateBookmark();
+  try{
+    localStorage.setItem(galleryKey,JSON.stringify(favorites));
+    return true;
+  }catch{return false}
+}
+function paintTile(canvas,settings){
+  const {width,height}=canvas,pen=canvas.getContext('2d');
+  const engine=createRenderer(width,height);
+  const pixels=engine.render(buildWorld(settings),settings.angle*TAU/360,settings.mode);
+  paint(pen,pen.createImageData(width,height),pixels);
+}
+function tile(code,editable){
+  const settings=parseCode(code),name=titleFor(settings.seed);
+  const card=document.createElement('div');
+  card.className='card';
+  const button=document.createElement('button');
+  button.className='openView';
+  button.title=code;
+  const canvas=document.createElement('canvas');
+  canvas.width=200;canvas.height=170;
+  canvas.setAttribute('aria-hidden','true');
+  const title=document.createElement('strong'),caption=document.createElement('span');
+  title.textContent=name;
+  caption.textContent=lightNames[settings.mode]+' · '+settings.angle+'°';
+  button.append(canvas,title,caption);
+  button.onclick=()=>{
+    if(code!==worldCode(state))change(settings);
+    el('gallery').close();
+    view.focus({preventScroll:true});
+    message('Loaded '+name+'.');
+  };
+  card.append(button);
+  if(editable){
+    const remove=document.createElement('button');
+    remove.className='remove';
+    remove.setAttribute('aria-label','Remove '+name+' '+caption.textContent);
+    remove.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14m-10 0V4h6v3m-8 0 1 13h8l1-13M11 11v5m2-5v5"/></svg>';
+    remove.onclick=()=>{
+      const index=favorites.indexOf(code);
+      if(index<0)return;
+      removed={code,index};
+      favorites.splice(index,1);
+      showGallery(persistGallery()?'Removed '+name+'.':'Removed for this session only.');
+      el('restore').focus();
+    };
+    card.append(remove);
+  }
+  canvas.dataset.code=code;
+  if(observer)observer.observe(canvas);
+  else paintTile(canvas,settings);
+  return card;
+}
+function showGallery(notice=''){
+  setSpin(false);
+  const gallery=el('gallery');
+  el('count').textContent='Saved views · '+favorites.length+' / '+limit;
+  el('restore').hidden=!removed;
+  el('empty').hidden=favorites.length>0;
+  el('libraryStatus').textContent=notice;
+  observer?.disconnect();
+  if(typeof IntersectionObserver!=='undefined'){
+    observer=new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting){
+        observer?.unobserve(entry.target);
+        paintTile(entry.target,parseCode(entry.target.dataset.code));
+      }
+    },{root:gallery,rootMargin:'80px'});
+  }
+  el('saved').replaceChildren(...favorites.map(c=>tile(c,true)));
+  el('examples').replaceChildren(...starters.map(c=>tile(c,false)));
+  if(!gallery.open)gallery.showModal();
+  gallery.scrollTop=0;
+}
+el('restore').onclick=()=>{
+  if(!removed||favorites.length>=limit)return;
+  favorites.splice(removed.index,0,removed.code);
+  removed=null;
+  showGallery(persistGallery()?'View restored.':'Restored for this session only.');
+  el('closeGallery').focus();
+};
+el('library').onclick=()=>showGallery();
+el('closeGallery').onclick=()=>el('gallery').close();
+el('gallery').onclose=()=>{
+  if(!el('gallery').open){observer?.disconnect();observer=null}
+};
+el('bookmark').onclick=()=>{
+  setSpin(false);
+  const code=worldCode(state);
+  if(favorites.includes(code))return showGallery('This view is already saved.');
+  if(favorites.length>=limit)return showGallery('Remove a view to make room for a new one.');
+  favorites.unshift(code);
+  removed=null;
+  showGallery(persistGallery()?'View saved.':'Storage unavailable. This view lasts until you close or reload the page.');
+};
 const view=el('view'),ctx=view.getContext('2d'),frame=ctx.createImageData(view.width,view.height);
 const preview=createRenderer(),undoStack=[],storageKey='malz.isles.v1';
 let state={...defaults};
@@ -383,6 +551,12 @@ function save(){try{localStorage.setItem(storageKey,worldCode(state))}catch{}}
 function draw(){
   deferred=false;
   const pixels=preview.render(world,state.angle*TAU/360,state.mode);
+  paint(ctx,frame,pixels);
+  el('angle').textContent=state.angle+'°';
+  updateBookmark();
+  if(document.activeElement!==el('code'))el('code').value=worldCode(state);
+}
+function paint(pen,frame,pixels){
   for(let i=0,k=0;i<pixels.length;i++){
     const p=pixels[i];
     frame.data[k++]=p>>16;
@@ -390,9 +564,7 @@ function draw(){
     frame.data[k++]=p&255;
     frame.data[k++]=255;
   }
-  ctx.putImageData(frame,0,0);
-  el('angle').textContent=state.angle+'°';
-  if(document.activeElement!==el('code'))el('code').value=worldCode(state);
+  pen.putImageData(frame,0,0);
 }
 function schedule(){
   if(!deferred){deferred=true;requestAnimationFrame(draw)}

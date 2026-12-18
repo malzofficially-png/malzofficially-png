@@ -47,8 +47,21 @@ test('GIF header, frame count and trailer',async()=>{
   }
   check(n===2&&p===bytes.length-1);
 });
-test('simulated controls load, rotate, undo, reset and export',async()=>{
-  const nodes=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],{setAttribute(){}}]));
+// The harness only implements DOM operations used by the editor. Invoke the
+// same handlers as a tap, including gallery reopen and the storage fallback.
+function editor(localStorage={}){
+  function element(){
+    return {
+      dataset:{},children:[],attributes:{},
+      setAttribute(k,v){this.attributes[k]=String(v)},
+      append(...children){this.children.push(...children)},
+      replaceChildren(...children){this.children=children},
+      showModal(){this.open=true},
+      close(){this.open=false;this.onclose?.()},
+      focus(){},remove(){}
+    };
+  }
+  const nodes=Object.fromEntries([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>[m[1],element()]));
   const modes=[0,1,2].map(mode=>({dataset:{mode},setAttribute(){}}));
   const queue=[],downloads=[];
   const flush=()=>{while(queue.length)queue.shift()()};
@@ -59,15 +72,19 @@ test('simulated controls load, rotate, undo, reset and export',async()=>{
   };
   Object.assign(nodes.view,{width:400,height:340,getContext:()=>graphics});
   const document={
-    getElementById:id=>nodes[id],querySelectorAll:()=>modes,body:{append(){}},
-    createElement:tag=>tag==='canvas'
+    getElementById:id=>nodes[id],querySelectorAll:()=>modes,body:element(),
+    createElement:tag=>Object.assign(element(),tag==='canvas'
       ? {getContext:()=>graphics,toBlob:fn=>fn({})}
-      : {click(){downloads.push(this.download)},remove(){}}
+      : {click(){downloads.push(this.download)}})
   };
   Function('document','requestAnimationFrame','setTimeout','URL','localStorage','Blob',scripts.join('\n'))(
-    document,fn=>queue.push(fn),fn=>fn(),{createObjectURL(){},revokeObjectURL(){}},{},Blob
+    document,fn=>queue.push(fn),fn=>fn(),{createObjectURL(){},revokeObjectURL(){}},localStorage,Blob
   );
   flush();
+  return {nodes,modes,downloads,flush};
+}
+test('simulated controls load, rotate, undo, reset and export',async()=>{
+  const {nodes,modes,flush,downloads}=editor();
   check(nodes.code.value===worldCode(defaults));
   nodes.code.value='12-9-65-1-355';
   nodes.load.onsubmit({preventDefault(){}});flush();
@@ -82,4 +99,55 @@ test('simulated controls load, rotate, undo, reset and export',async()=>{
   nodes.png.onclick();
   await nodes.gif.onclick();
   check(downloads.join(',')==='Pocket-Isles-4817-6-58-0-327.png,Pocket-Isles-4817-6-58-0-327.gif');
+});
+function store(items=[]){
+  const db=new Map([['malz.isles.gallery.v1',JSON.stringify(items)]]);
+  return {getItem:k=>db.get(k),setItem:(k,v)=>db.set(k,v)};
+}
+test('bookmarks survive reopening and reject duplicates',()=>{
+  const storage=store();
+  const {nodes,flush}=editor(storage);
+  nodes.bookmark.onclick();
+  check(nodes.gallery.open && nodes.saved.children.length===1);
+  nodes.closeGallery.onclick();
+  nodes.bookmark.onclick();
+  check(nodes.saved.children.length===1);
+  nodes.examples.children[2].children[0].onclick();
+  flush();
+  check(nodes.code.value==='321-8-95-2-22' && !nodes.gallery.open);
+  nodes.bookmark.onclick();
+  const next=editor(storage);
+  next.nodes.library.onclick();
+  check(next.nodes.saved.children.length===2);
+  next.nodes.saved.children[1].children[0].onclick();
+  next.flush();
+  check(next.nodes.code.value===worldCode(defaults));
+});
+test('a full gallery keeps all 12 codes and supports undo removal',()=>{
+  const codes=Array.from({length:12},(_,k)=>k+'-4-7-0-75');
+  const storage=store(codes);
+  const {nodes}=editor(storage);
+  nodes.bookmark.onclick();
+  check(nodes.libraryStatus.textContent.includes('Remove a view'));
+  check(nodes.saved.children.length===12);
+  nodes.saved.children[4].children[1].onclick();
+  check(nodes.saved.children.length===11 && !nodes.restore.hidden);
+  nodes.restore.onclick();
+  check(nodes.saved.children.length===12 && nodes.restore.hidden);
+  check(storage.getItem('malz.isles.gallery.v1')===JSON.stringify(codes));
+});
+test('storage failures preserve views in memory and explain the limitation',()=>{
+  const denied=()=>{throw Error('Storage denied')};
+  const {nodes}=editor({getItem:denied,setItem:denied});
+  nodes.bookmark.onclick();
+  check(nodes.libraryStatus.textContent.includes('Storage unavailable'));
+  nodes.closeGallery.onclick();
+  nodes.library.onclick();
+  check(nodes.saved.children.length===1 && nodes.examples.children.length===3);
+});
+test('malformed bookmarks are discarded and equivalent codes merge',()=>{
+  const {nodes}=editor(store([null,'ab',45,'02-4-7-0-75','2-4-7-0-75','3-4-999-1-2']));
+  nodes.library.onclick();
+  check(nodes.saved.children.length===1);
+  check(nodes.saved.children[0].children[0].title==='2-4-7-0-75');
 });
